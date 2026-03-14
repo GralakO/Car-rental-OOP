@@ -1,0 +1,3 @@
+#Cmake build files
+.idea
+cmake-build-debug
