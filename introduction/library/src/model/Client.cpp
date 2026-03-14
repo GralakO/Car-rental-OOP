@@ -8,3 +8,7 @@ Client::Client() {
 Client::~Client() {
     cout<<"Wywolano destruktor obiektu client"<<endl;
 }
+
+string Client::getInfo() {
+    return "Client: " + firstName + " " + lastName + " " + personalID;
+}
