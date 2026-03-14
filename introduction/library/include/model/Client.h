@@ -1,11 +1,14 @@
 //
 // Created by brudson on 3/14/26.
 //
-
 #ifndef CLIENT_H
 #define CLIENT_H
 #include <string>
 
+/**
+ * @class Client
+ * @brief Klasa reprezentujaca klienta wypozyczalni.
+ */
 class Client {
 private:
     std::string firstName;
@@ -15,11 +18,66 @@ private:
     Client();
 
 public:
+    /**
+     * @brief Kontruktor parametrowy kilenta
+     * @param firstName imie klienta
+     * @param lastName nazwisko klienta
+     * @param personalID PESEL klienta
+     * @note wynik poprawnego wykonania: wszystkie pola beda zainicjalizowane
+     * * Przyklad uzycia:
+     * \code Client clientexample("Jesse","Pinkman","90101012345"); \endcode
+     */
     Client(std::string firstName, std::string lastName, std::string personalID);
 
+    /**
+     * @brief Usuwa obiekt klienta i zwalnia zasoby.
+     */
     ~Client();
 
+    /**
+    * @brief Zwraca sformatowane informacje o kliencie.
+    * @return std::string Lancuch znakow zawierajacy imie, nazwisko i PESEL.
+    * * Przyklad uzycia:
+    * \code std::string info = clientExample.getInfo(); \endcode
+     */
     std::string getInfo();
+
+    /**
+     * @brief Zwraca aktualne imie klienta.
+     * @return std::string Wartosc pola firstName.
+     */
+    std::string getFirstName();
+
+    /**
+     * @brief Zwraca aktualne nazwisko klienta.
+     * @return std::string Wartosc pola lastName.
+     */
+    std::string getLastName();
+
+    /**
+     * @brief Zwraca numer PESEL klienta
+     * @return std::string Wartosc pola personalID
+     */
+    std::string getPersonalID();
+
+    /**
+    * @brief Zmienia imie klienta.
+    * @param firstName Nowe imie klienta
+    * @note Kontrakt: Imie zostnie zmienione tylko wtedy, gdy przekazany napis nie jest pusty
+    * W przeciwnym razie stara wartosc zostaje zachowana
+    * * Przyklad uzycia:
+    * \code clientExample.setFirstName("Saul"); \endcode
+    */
+    void setFirstName(std::string firstName);
+
+    /**
+    * @brief Zmienia nazwisko klienta.
+    * @param lastName Nowe nazwisko klienta.
+    * @note Kontrakt: Nazwisko zostanie zmienione tylko pod warunkiem, ze parametr nie jest pusty.
+    * * Przyklad uzycia:
+    * \code clientExample.setLastName("Goodman"); \endcode
+     */
+    void setLastName(std::string lastName);
 };
 
-#endif //CLIENT_H
+#endif
