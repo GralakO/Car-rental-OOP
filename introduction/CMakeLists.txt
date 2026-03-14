@@ -1,5 +1,5 @@
 # Minimalna wersja cmake konieczna do zbudowania tego projektu
-cmake_minimum_required(VERSION 3.4)
+cmake_minimum_required(VERSION 3.5)
 
 # Parametry konfiguracyjne platformy programistycznej i flagi kompilatora
 set(CMAKE_CXX_COMPILER g++) # g++ jako kompilator C++
@@ -19,7 +19,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON) # Określony wyżej standard C++ jest wymaga
 set(CMAKE_BUILD_TYPE Debug)
 set(CMAKE_C_FLAGS_DEBUG "-g3 -gdwarf-4")
 set(CMAKE_CXX_FLAGS_DEBUG "-g3 -gdwarf-4")
-set (-Wall -Wpedantic -Wextra)
+
+add_compile_options(-Wall -Wpedantic -Wextra)
 
 # Ustaw nazwę projektu i język na C++
 project(CarRental)
@@ -29,11 +30,11 @@ enable_language(CXX)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON) 
 set(CMAKE_VERBOSE_MAKEFILE TRUE) 
 
-# Uwzględnij podprojekt znajdujący się w podkatalogu program. Musi być w nim plik CMakeLists.txt
-add_subdirectory(program)
-
 # Uwzględnij podprojekt znajdujący się w podkatalogu library. Musi być w nim plik CMakeLists.txt
 add_subdirectory(library)
+
+# Uwzględnij podprojekt znajdujący się w podkatalogu program. Musi być w nim plik CMakeLists.txt
+add_subdirectory(program)
 
 # Włączenie testów powoduje pojawienie się celu test w Makefiles
 enable_testing()

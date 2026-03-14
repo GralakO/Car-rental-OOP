@@ -1,0 +1,14 @@
+[
+{
+  "directory": "/home/brudson/CLionProjects/pobi_warsztaty2/introduction/build/library",
+  "command": "/usr/bin/g++  -I/home/brudson/CLionProjects/pobi_warsztaty2/introduction/library/include -g3 -gdwarf-4 -std=gnu++17 -Wall -Wpedantic -Wextra -o CMakeFiles/Library.dir/src/model/Client.cpp.o -c /home/brudson/CLionProjects/pobi_warsztaty2/introduction/library/src/model/Client.cpp",
+  "file": "/home/brudson/CLionProjects/pobi_warsztaty2/introduction/library/src/model/Client.cpp",
+  "output": "library/CMakeFiles/Library.dir/src/model/Client.cpp.o"
+},
+{
+  "directory": "/home/brudson/CLionProjects/pobi_warsztaty2/introduction/build/program",
+  "command": "/usr/bin/g++  -I/home/brudson/CLionProjects/pobi_warsztaty2/introduction/program/include -I/home/brudson/CLionProjects/pobi_warsztaty2/introduction/library/include -g3 -gdwarf-4 -std=gnu++17 -Wall -Wpedantic -Wextra -o CMakeFiles/Program.dir/src/main.cpp.o -c /home/brudson/CLionProjects/pobi_warsztaty2/introduction/program/src/main.cpp",
+  "file": "/home/brudson/CLionProjects/pobi_warsztaty2/introduction/program/src/main.cpp",
+  "output": "program/CMakeFiles/Program.dir/src/main.cpp.o"
+}
+]
