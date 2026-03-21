@@ -14,7 +14,7 @@ target_include_directories(Library PUBLIC include)
 #TESTING
 enable_testing()
 
-find_package (Boost 1.80.0 COMPONENTS "unit_test_framework" REQUIRED)
+find_package (Boost COMPONENTS unit_test_framework REQUIRED)
 
 include_directories(
         ${CMAKE_CURRENT_SOURCE_DIR}/include
