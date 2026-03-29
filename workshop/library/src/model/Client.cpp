@@ -1,4 +1,5 @@
 #include "model/Client.h"
+#include "model/Rent.h"
 #include <iostream>
 
 #include "../../include/model/Address.h"
@@ -7,8 +8,7 @@ Client::Client(const std::string& firstName, const std::string& lastName, const 
     : firstName(firstName), lastName(lastName), personalID(personalID), address(address) {
 }
 
-Client::~Client() {
-}
+Client::~Client() {}
 
 std::string Client::getInfo() const {
     std::string info = "Client: " + firstName + " " + lastName + " " + personalID;
@@ -41,4 +41,26 @@ void Client::setLastName(const std::string& lastName) {
     if (!lastName.empty()) {
         this->lastName = lastName;
     }
+}
+
+std::string Client::getFullInfo() const {
+    std::string info = getInfo() + "\nWypozyczenia:";
+    if (currentRents.empty()) {
+        info += " brak";
+    } else {
+        for (size_t i = 0; i < currentRents.size(); ++i) {
+            info += "\n - " + currentRents[i]->getInfo();
+        }
+    }
+    return info;
+}
+
+void Client::addRent(Rent* rent) {
+    if (rent != nullptr) {
+        currentRents.push_back(rent);
+    }
+}
+
+const std::vector<Rent*>& Client::getCurrentRents() const {
+    return currentRents;
 }

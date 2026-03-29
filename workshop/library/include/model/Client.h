@@ -4,9 +4,11 @@
 #ifndef CLIENT_H
 #define CLIENT_H
 #include <string>
-
+#include <vector>
 #include "Address.h"
 
+
+class Rent;
 
 /**
  * @class Client
@@ -18,6 +20,7 @@ private:
 	std::string lastName;
     std::string personalID;
     Address* address;
+	std::vector<Rent*> currentRents;
 
     Client();
 
@@ -45,7 +48,10 @@ public:
     * \code std::string info = clientExample.getInfo(); \endcode
      */
     std::string getInfo() const;
-
+	std::string getFullInfo() const;
+	
+	void addRent(Rent* rent);
+	const std::vector<Rent*>& getCurrentRents() const;
     /**
      * @brief Zwraca aktualne imie klienta.
      * @return std::string Wartosc pola firstName.

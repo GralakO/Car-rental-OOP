@@ -4,8 +4,12 @@ project(Library)
 set(SOURCE_FILES
     src/model/Client.cpp
     src/model/Address.cpp
+	src/model/Rent.cpp
+	src/model/Vehicle.cpp
         include/model/Client.h
         include/model/Address.h
+		include/model/Rent.h
+		include/model/Vehicle.h
 )
 
 # Utwórz bibliotekę typu STATIC, SHARED albo MODULE ze wskazanych źródeł
