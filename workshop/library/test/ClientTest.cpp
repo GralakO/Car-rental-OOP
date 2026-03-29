@@ -7,12 +7,36 @@
  */
 #include <boost/test/unit_test.hpp>
 #include "../include/model/Client.h"
+#include "../include/model/Address.h"
 namespace btt = boost::test_tools;
 
 /**
- * @brief zestaw testow sprawdzajacy funkcjonalnosc klasy Client
+ * @brief Struktura Fixture przygotowujaca srodowisko do testow (wspoldzielone obiekty Address).
+ * Zapobiega wyciekom pamieci w testach.
  */
-BOOST_AUTO_TEST_SUITE(TestSuiteClient)
+struct TestSuiteClientFixture {
+    const std::string testFirstName = "Walter";
+    const std::string testLastName = "White";
+    const std::string testPersonalID = "12345678901";
+    Address *testaddress1;
+    Address *testaddress2;
+
+    TestSuiteClientFixture() {
+        testaddress1 = new Address("Albuquerque", "Negra Arroyo Lane", "308");
+        testaddress2 = new Address("Albuquerque", "Margarita St", "104");
+    }
+
+    ~TestSuiteClientFixture() {
+        delete testaddress1;
+        delete testaddress2;
+    }
+};
+
+/**
+ * @brief zestaw testow sprawdzajacy funkcjonalnosc klasy Client
+ *Uzywamy BOOST_FIXTURE_TEST_SUITE, aby miec dostep do pol struktury Fixture
+ */
+BOOST_FIXTURE_TEST_SUITE(TestSuiteClient, TestSuiteClientFixture)
 
 /**
  * @test podstawowy test tolerancji i asercji (tolerancji zmiennoprzecinkowej, zeby nie bylo)
@@ -32,11 +56,12 @@ BOOST_AUTO_TEST_CASE(ParamTest)
         const std::string last = "Fring";
         const std::string pesel = "12345678901";
 
-        Client c(first, last, pesel);
+        Client c(first, last, pesel,testaddress1);
 
         BOOST_TEST(c.getFirstName() == first);
         BOOST_TEST(c.getLastName() == last);
         BOOST_TEST(c.getPersonalID() == pesel);
+		BOOST_TEST(c.getAddress() == testaddress1);
     }
 
 /**
@@ -45,7 +70,7 @@ BOOST_AUTO_TEST_CASE(ParamTest)
  */
 BOOST_AUTO_TEST_CASE(FirstNamePositive)
     {
-        Client c("Jesse", "Pinkman", "12345678901");
+        Client c("Jesse", "Pinkman", "12345678901",testaddress1);
 
         const std::string newName = "Adam";
         c.setFirstName(newName);
@@ -58,20 +83,21 @@ BOOST_AUTO_TEST_CASE(FirstNamePositive)
  * @details sprawdza zachowanie systemu przy probie ustawienia pustego imienia
  */
 BOOST_AUTO_TEST_CASE(FirstNameNegative) {
-    Client c("Jesse", "Pinkman", "12345678901");
-
-    const std::string newName = "";
-    c.setFirstName(newName);
-
-    BOOST_TEST(c.getFirstName() == newName);
-    }
+    Client c("Jesse", "Pinkman", "12345678901", testaddress1);
+    
+    std::string oldName = c.getFirstName(); 
+    
+    c.setFirstName(""); 
+    
+    BOOST_TEST(c.getFirstName() == oldName);
+}
 /**
  * @test pozytywny scenariusz dla zmiany nazwiska
  * @details sprawdza czy metoda setLastName poprawnie aktualizuje nazwisko klienta
  */
 BOOST_AUTO_TEST_CASE(LastNamePositive)
 {
-    Client c("Jesse", "Pinkman", "12345678901");
+    Client c("Jesse", "Pinkman", "12345678901",testaddress1);
 
     const std::string newName = "Blueman";
     c.setLastName(newName);
@@ -83,11 +109,27 @@ BOOST_AUTO_TEST_CASE(LastNamePositive)
  * @details sprawdza zachowanie systemu przy probie ustawienia pustego nazwiska
  */
 BOOST_AUTO_TEST_CASE(LastNameNegative) {
-    Client c("Jesse", "Pinkman", "12345678901");
-
-    const std::string newName = "";
-    c.setLastName(newName);
-
-    BOOST_TEST(c.getLastName() == newName);
+    Client c("Jesse", "Pinkman", "12345678901", testaddress1);
+    
+    std::string oldName = c.getLastName();
+    c.setLastName("");
+    
+    BOOST_TEST(c.getLastName() == oldName);
 }
+
+/**
+* @test scenariusze dla zmiany adresu (dodany test)
+*/
+    BOOST_AUTO_TEST_CASE(AddressSettersTest) {
+        Client c("Jesse", "Pinkman", "12345678901", testaddress1);
+        
+        //zmianka na inny address
+        c.setAddress(testaddress2);
+        BOOST_TEST(c.getAddress() == testaddress2);
+
+        // Test negatywny - proba przypisania pustego wskaznika (nullptr)
+        c.setAddress(nullptr);
+        BOOST_TEST(c.getAddress() == testaddress2); // Wskaznik powinien zostac bez zmian
+    }
+
 BOOST_AUTO_TEST_SUITE_END()

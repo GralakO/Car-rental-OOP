@@ -5,6 +5,9 @@
 #define CLIENT_H
 #include <string>
 
+#include "Address.h"
+
+
 /**
  * @class Client
  * @brief Klasa reprezentujaca klienta wypozyczalni.
@@ -12,8 +15,9 @@
 class Client {
 private:
     std::string firstName;
-    std::string lastName;
+	std::string lastName;
     std::string personalID;
+    Address* address;
 
     Client();
 
@@ -25,9 +29,9 @@ public:
      * @param personalID PESEL klienta
      * @note wynik poprawnego wykonania: wszystkie pola beda zainicjalizowane
      * * Przyklad uzycia:
-     * \code Client clientexample("Jesse","Pinkman","90101012345"); \endcode
+     * \code Client clientexample("Jesse","Pinkman","90101012345",address); \endcode
      */
-    Client(std::string firstName, std::string lastName, std::string personalID);
+    Client(const std::string& firstName, const std::string& lastName, const std::string& personalID, Address* address);
 
     /**
      * @brief Usuwa obiekt klienta i zwalnia zasoby.
@@ -40,25 +44,29 @@ public:
     * * Przyklad uzycia:
     * \code std::string info = clientExample.getInfo(); \endcode
      */
-    std::string getInfo();
+    std::string getInfo() const;
 
     /**
      * @brief Zwraca aktualne imie klienta.
      * @return std::string Wartosc pola firstName.
      */
-    std::string getFirstName();
+    const std::string& getFirstName() const;
 
     /**
      * @brief Zwraca aktualne nazwisko klienta.
      * @return std::string Wartosc pola lastName.
      */
-    std::string getLastName();
+    const std::string& getLastName() const;
 
     /**
      * @brief Zwraca numer PESEL klienta
      * @return std::string Wartosc pola personalID
      */
-    std::string getPersonalID();
+    const std::string& getPersonalID() const;
+
+
+    Address* getAddress() const;
+    void setAddress(Address* address);
 
     /**
     * @brief Zmienia imie klienta.
@@ -68,7 +76,7 @@ public:
     * * Przyklad uzycia:
     * \code clientExample.setFirstName("Saul"); \endcode
     */
-    void setFirstName(std::string firstName);
+    void setFirstName(const std::string& firstName);
 
     /**
     * @brief Zmienia nazwisko klienta.
@@ -77,7 +85,7 @@ public:
     * * Przyklad uzycia:
     * \code clientExample.setLastName("Goodman"); \endcode
      */
-    void setLastName(std::string lastName);
+    void setLastName(const std::string& lastName);
 };
 
 #endif

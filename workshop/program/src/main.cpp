@@ -4,9 +4,11 @@
 */
 #include <iostream>
 #include "model/Client.h"
+#include "model/Address.h"
 
 int main() {
-    Client* client = new Client("Oskar", "Gralak", "90101012345");
+    Address* adr1 = new Address("Lodz","Widzew","20");
+    Client* client = new Client("Oskar", "Gralak", "90101012345",adr1);
 
     std::cout << "------Przed zmiana------\n" << client->getInfo() << std::endl;
 
@@ -18,6 +20,8 @@ int main() {
     std::cout << "Imie: " << client->getFirstName() << std::endl;
     std::cout << "Nazwisko: " << client->getLastName() << std::endl;
 
+
     delete client;
+	delete adr1;
     return 0;
 }
