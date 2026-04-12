@@ -1,6 +1,7 @@
 #include "model/Client.h"
 #include "model/Rent.h"
 #include <iostream>
+#include <algorithm>
 
 #include "../../include/model/Address.h"
 
@@ -61,6 +62,11 @@ void Client::addRent(Rent* rent) {
     }
 }
 
+void Client::removeRent(Rent* rent) {
+    if (rent != nullptr) {
+        currentRents.erase(std::remove(currentRents.begin(), currentRents.end(), rent), currentRents.end());
+    }
+}
 const std::vector<Rent*>& Client::getCurrentRents() const {
     return currentRents;
 }

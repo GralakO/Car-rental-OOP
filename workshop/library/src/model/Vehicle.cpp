@@ -1,7 +1,6 @@
 #include "../../include/model/Vehicle.h"
 
-
-Vehicle::Vehicle(const std::string& plateNumber, int basePrice) {
+Vehicle::Vehicle(const std::string& plateNumber, int basePrice) : rented(false) {
     this->plateNumber = plateNumber.empty() ? "123456" : plateNumber;
     this->basePrice = (basePrice < 0) ? 0 : basePrice;
 }

@@ -3,11 +3,11 @@
 //
 #ifndef CLIENT_H
 #define CLIENT_H
+
 #include <string>
 #include <vector>
-#include "Address.h"
 
-
+class Address;
 class Rent;
 
 /**
@@ -17,21 +17,26 @@ class Rent;
 class Client {
 private:
     std::string firstName;
-	std::string lastName;
+    std::string lastName;
     std::string personalID;
     Address* address;
-	std::vector<Rent*> currentRents;
+    std::vector<Rent*> currentRents;
 
+    /**
+     * @brief Prywatny konstruktor domyslny.
+     * Uniemozliwia utworzenie klienta bez podania danych.
+     */
     Client();
 
 public:
     /**
-     * @brief Kontruktor parametrowy kilenta
-     * @param firstName imie klienta
-     * @param lastName nazwisko klienta
-     * @param personalID PESEL klienta
-     * @note wynik poprawnego wykonania: wszystkie pola beda zainicjalizowane
-     * * Przyklad uzycia:
+     * @brief Konstruktor parametrowy klienta.
+     * @param firstName Imie klienta.
+     * @param lastName Nazwisko klienta.
+     * @param personalID PESEL klienta.
+     * @param address Wskaznik na obiekt adresu klienta.
+     * @note Wynik poprawnego wykonania: wszystkie pola beda zainicjalizowane.
+     * Przyklad uzycia:
      * \code Client clientexample("Jesse","Pinkman","90101012345",address); \endcode
      */
     Client(const std::string& firstName, const std::string& lastName, const std::string& personalID, Address* address);
@@ -42,54 +47,83 @@ public:
     ~Client();
 
     /**
-    * @brief Zwraca sformatowane informacje o kliencie.
-    * @return std::string Lancuch znakow zawierajacy imie, nazwisko i PESEL.
-    * * Przyklad uzycia:
-    * \code std::string info = clientExample.getInfo(); \endcode
+     * @brief Zwraca sformatowane podstawowe informacje o kliencie.
+     * @return std::string Lancuch znakow zawierajacy imie, nazwisko i PESEL.
+     * Przyklad uzycia:
+     * \code std::string info = clientExample.getInfo(); \endcode
      */
     std::string getInfo() const;
-	std::string getFullInfo() const;
-	
-	void addRent(Rent* rent);
-	const std::vector<Rent*>& getCurrentRents() const;
+
+    /**
+     * @brief Zwraca pelne informacje o kliencie, wlacznie z adresem.
+     * @return std::string Lancuch znakow z danymi klienta i jego adresem.
+     */
+    std::string getFullInfo() const;
+    
+    /**
+     * @brief Dodaje wypozyczenie do listy biezacych wypozyczen klienta.
+     * @param rent Wskaznik na obiekt wypozyczenia.
+     */
+    void addRent(Rent* rent);
+
+    /**
+     * @brief Usuwa wypozyczenie z listy biezacych wypozyczen klienta.
+     * @param rent Wskaznik na obiekt wypozyczenia do usuniecia.
+     */
+    void removeRent(Rent* rent);
+
+    /**
+     * @brief Zwraca wektor biezacych wypozyczen klienta.
+     * @return const std::vector<Rent*>& Referencja do wektora wypozyczen.
+     */
+    const std::vector<Rent*>& getCurrentRents() const;
+
     /**
      * @brief Zwraca aktualne imie klienta.
-     * @return std::string Wartosc pola firstName.
+     * @return const std::string& Wartosc pola firstName.
      */
     const std::string& getFirstName() const;
 
     /**
      * @brief Zwraca aktualne nazwisko klienta.
-     * @return std::string Wartosc pola lastName.
+     * @return const std::string& Wartosc pola lastName.
      */
     const std::string& getLastName() const;
 
     /**
-     * @brief Zwraca numer PESEL klienta
-     * @return std::string Wartosc pola personalID
+     * @brief Zwraca numer PESEL klienta.
+     * @return const std::string& Wartosc pola personalID.
      */
     const std::string& getPersonalID() const;
 
-
+    /**
+     * @brief Zwraca wskaznik na adres przypisany do klienta.
+     * @return Address* Wskaznik na obiekt adresu.
+     */
     Address* getAddress() const;
+
+    /**
+     * @brief Przypisuje nowy adres do klienta.
+     * @param address Wskaznik na nowy obiekt adresu.
+     */
     void setAddress(Address* address);
 
     /**
-    * @brief Zmienia imie klienta.
-    * @param firstName Nowe imie klienta
-    * @note Kontrakt: Imie zostnie zmienione tylko wtedy, gdy przekazany napis nie jest pusty
-    * W przeciwnym razie stara wartosc zostaje zachowana
-    * * Przyklad uzycia:
-    * \code clientExample.setFirstName("Saul"); \endcode
-    */
+     * @brief Zmienia imie klienta.
+     * @param firstName Nowe imie klienta.
+     * @note Kontrakt: Imie zostanie zmienione tylko wtedy, gdy przekazany napis nie jest pusty.
+     * W przeciwnym razie stara wartosc zostaje zachowana.
+     * Przyklad uzycia:
+     * \code clientExample.setFirstName("Saul"); \endcode
+     */
     void setFirstName(const std::string& firstName);
 
     /**
-    * @brief Zmienia nazwisko klienta.
-    * @param lastName Nowe nazwisko klienta.
-    * @note Kontrakt: Nazwisko zostanie zmienione tylko pod warunkiem, ze parametr nie jest pusty.
-    * * Przyklad uzycia:
-    * \code clientExample.setLastName("Goodman"); \endcode
+     * @brief Zmienia nazwisko klienta.
+     * @param lastName Nowe nazwisko klienta.
+     * @note Kontrakt: Nazwisko zostanie zmienione tylko pod warunkiem, ze parametr nie jest pusty.
+     * Przyklad uzycia:
+     * \code clientExample.setLastName("Goodman"); \endcode
      */
     void setLastName(const std::string& lastName);
 };

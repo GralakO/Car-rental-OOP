@@ -27,10 +27,14 @@ include_directories(
         ${Boost_INCLUDE_DIRS}
 )
 
+target_link_libraries(Library PUBLIC ${Boost_LIBRARIES})
+
 set(SOURCE_TEST_FILES
 test/master.cpp
 test/ClientTest.cpp
 test/AddressTest.cpp
+test/RentTest.cpp
+test/VehicleTest.cpp
 )
 
 add_executable (LibraryTester ${SOURCE_TEST_FILES})
@@ -38,7 +42,7 @@ add_executable (LibraryTester ${SOURCE_TEST_FILES})
 #dołącz bibliotekę z testowanymi klasami oraz bibliotekę boost.test do programu testów
 target_link_libraries (LibraryTester
         Library
-        ${Boost_UNIT_TEST_FRAMEWORK_LIBRARY}
+        ${Boost_LIBRARIES}	
 )
 
 #dodaj test LibraryTest. Instrukcji cmake add_test może być wiele.
