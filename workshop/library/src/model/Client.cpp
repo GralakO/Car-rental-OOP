@@ -5,7 +5,7 @@
 
 #include "../../include/model/Address.h"
 
-Client::Client(const std::string& firstName, const std::string& lastName, const std::string& personalID, Address* address)
+Client::Client(const std::string& firstName, const std::string& lastName, const std::string& personalID, AddressPtr address)
     : firstName(firstName), lastName(lastName), personalID(personalID), address(address) {
 }
 
@@ -19,10 +19,10 @@ std::string Client::getInfo() const {
     return info;
 }
 
-Address* Client::getAddress() const{
+AddressPtr Client::getAddress() const{
     return address;
 }
-void Client::setAddress(Address* address) {
+void Client::setAddress(AddressPtr address) {
     if (address != nullptr) {
         this->address = address;
     }
@@ -56,17 +56,17 @@ std::string Client::getFullInfo() const {
     return info;
 }
 
-void Client::addRent(Rent* rent) {
+void Client::addRent(RentPtr rent) {
     if (rent != nullptr) {
         currentRents.push_back(rent);
     }
 }
 
-void Client::removeRent(Rent* rent) {
+void Client::removeRent(RentPtr rent) {
     if (rent != nullptr) {
         currentRents.erase(std::remove(currentRents.begin(), currentRents.end(), rent), currentRents.end());
     }
 }
-const std::vector<Rent*>& Client::getCurrentRents() const {
+const std::vector<RentPtr>& Client::getCurrentRents() const {
     return currentRents;
 }

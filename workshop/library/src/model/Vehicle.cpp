@@ -9,7 +9,7 @@ Vehicle::~Vehicle() {}
 
 std::string Vehicle::getInfo() const {
     return "Rejestracja Pojazdu: " + plateNumber + " ,Cena: " + std::to_string(basePrice) + 
-           (rented ? " ,Status: [ZAREZERWOWANY]" : " ,Status: [DOSTĘPNY]");
+           (rented ? " ,Status: [ZAREZERWOWANY]" : " ,Status: [DOSTÄ˜PNY]");
 }
 
 const std::string& Vehicle::getPlateNumber() const {

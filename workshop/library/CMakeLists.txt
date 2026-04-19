@@ -1,15 +1,25 @@
 cmake_minimum_required(VERSION 3.5)
 project(Library)
 
+add_compile_options(-Wall -Wextra -Werror)
+
 set(SOURCE_FILES
     src/model/Client.cpp
     src/model/Address.cpp
 	src/model/Rent.cpp
 	src/model/Vehicle.cpp
+	src/model/Bicycle.cpp
+	src/model/MotorVehicle.cpp
+	src/model/Moped.cpp
+	src/model/Car.cpp
         include/model/Client.h
         include/model/Address.h
 		include/model/Rent.h
 		include/model/Vehicle.h
+		include/model/Bicycle.h
+		include/model/MotorVehicle.h
+		include/model/Moped.h
+		include/model/Car.h
 )
 
 # Utwórz bibliotekę typu STATIC, SHARED albo MODULE ze wskazanych źródeł

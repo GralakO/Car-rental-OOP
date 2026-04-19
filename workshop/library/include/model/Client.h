@@ -6,9 +6,8 @@
 
 #include <string>
 #include <vector>
+#include "typedefs.h"
 
-class Address;
-class Rent;
 
 /**
  * @class Client
@@ -19,8 +18,8 @@ private:
     std::string firstName;
     std::string lastName;
     std::string personalID;
-    Address* address;
-    std::vector<Rent*> currentRents;
+    AddressPtr address;
+    std::vector<RentPtr> currentRents;
 
     /**
      * @brief Prywatny konstruktor domyslny.
@@ -64,19 +63,19 @@ public:
      * @brief Dodaje wypozyczenie do listy biezacych wypozyczen klienta.
      * @param rent Wskaznik na obiekt wypozyczenia.
      */
-    void addRent(Rent* rent);
+    void addRent(RentPtr rent);
 
     /**
      * @brief Usuwa wypozyczenie z listy biezacych wypozyczen klienta.
      * @param rent Wskaznik na obiekt wypozyczenia do usuniecia.
      */
-    void removeRent(Rent* rent);
+    void removeRent(RentPtr rent);
 
     /**
      * @brief Zwraca wektor biezacych wypozyczen klienta.
      * @return const std::vector<Rent*>& Referencja do wektora wypozyczen.
      */
-    const std::vector<Rent*>& getCurrentRents() const;
+    const std::vector<RentPtr>& getCurrentRents() const;
 
     /**
      * @brief Zwraca aktualne imie klienta.
@@ -100,13 +99,13 @@ public:
      * @brief Zwraca wskaznik na adres przypisany do klienta.
      * @return Address* Wskaznik na obiekt adresu.
      */
-    Address* getAddress() const;
+    AddressPtr getAddress() const;
 
     /**
      * @brief Przypisuje nowy adres do klienta.
      * @param address Wskaznik na nowy obiekt adresu.
      */
-    void setAddress(Address* address);
+    void setAddress(AddressPtr address);
 
     /**
      * @brief Zmienia imie klienta.

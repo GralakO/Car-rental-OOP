@@ -2,22 +2,23 @@
 #include <boost/date_time.hpp>
 #include "model/Rent.h"
 #include "model/Client.h"
-#include "model/Vehicle.h"
+#include "model/Bicycle.h"
 #include "model/Address.h"
+#include "typedefs.h"
 
 namespace pt = boost::posix_time;
 namespace gr = boost::gregorian;
 
 struct RentTestFixture {
-    Address* testAddress;
-    Client* testClient;
-    Vehicle* testVehicle;
+    AddressPtr testAddress;
+    ClientPtr testClient;
+    VehiclePtr testVehicle;
     pt::ptime testTime1;
 
     RentTestFixture() {
         testAddress = new Address("Lodz", "Piotrkowska", "1");
         testClient = new Client("Oskar", "Gralak", "12345678901", testAddress);
-        testVehicle = new Vehicle("ELE242", 100);
+        testVehicle = new Bicycle("ELE242", 100);
         testTime1 = pt::ptime(gr::date(2026, 1, 1), pt::hours(12) + pt::minutes(0));
     }
 
@@ -32,7 +33,7 @@ BOOST_FIXTURE_TEST_SUITE(RentTestSuite, RentTestFixture)
 
 BOOST_AUTO_TEST_CASE(TestDefaultBeginTime) {
     //przypadek bez podanego czasu.
-    Rent* r = new Rent(1, testClient, testVehicle, pt::not_a_date_time);
+    RentPtr r = new Rent(1, testClient, testVehicle, pt::not_a_date_time);
 
     pt::ptime now = pt::second_clock::local_time();
     
@@ -48,7 +49,7 @@ BOOST_AUTO_TEST_CASE(TestDefaultBeginTime) {
 
 BOOST_AUTO_TEST_CASE(TestSpecificBeginTime) {
     // przypadek z podanym czasem
-    Rent* r = new Rent(2, testClient, testVehicle, testTime1);
+    RentPtr r = new Rent(2, testClient, testVehicle, testTime1);
     
     BOOST_TEST_REQUIRE(!r->getBeginTime().is_not_a_date_time());
     BOOST_TEST(r->getBeginTime() == testTime1);
@@ -58,7 +59,7 @@ BOOST_AUTO_TEST_CASE(TestSpecificBeginTime) {
 }
 
 BOOST_AUTO_TEST_CASE(EndRentTest) {
-    Rent* r = new Rent(3, testClient, testVehicle, testTime1);
+    RentPtr r = new Rent(3, testClient, testVehicle, testTime1);
 
     // scenario negaytwne - proba zakonczenia przed rozpoczeciem
     pt::ptime tooEarly = testTime1 - pt::hours(2); 
@@ -66,7 +67,7 @@ BOOST_AUTO_TEST_CASE(EndRentTest) {
     
     BOOST_TEST(r->getEndTime() == testTime1);
 
-	// scenario negatynwe - nadpisanie ustalonego juz czasu zakoneczenia
+    // scenario negatynwe - nadpisanie ustalonego juz czasu zakoneczenia
     pt::ptime attemptTwo = testTime1 + pt::hours(5);
     r->endRent(attemptTwo);
     
@@ -75,34 +76,32 @@ BOOST_AUTO_TEST_CASE(EndRentTest) {
     delete r;
 }
 
-
-
 BOOST_AUTO_TEST_CASE(GetRentDaysTest) {
-    Rent* r_not_ended = new Rent(4, testClient, testVehicle, testTime1);
+    RentPtr r_not_ended = new Rent(4, testClient, testVehicle, testTime1);
     BOOST_TEST(r_not_ended->getRentDays() == 0);
     delete r_not_ended;
 
-    Rent* r_canceled = new Rent(5, testClient, testVehicle, testTime1);
+    RentPtr r_canceled = new Rent(5, testClient, testVehicle, testTime1);
     r_canceled->endRent(testTime1);
     BOOST_TEST(r_canceled->getRentDays() == 0);
     delete r_canceled;
 
-    Rent* r_one_min = new Rent(6, testClient, testVehicle, testTime1);
+    RentPtr r_one_min = new Rent(6, testClient, testVehicle, testTime1);
     r_one_min->endRent(testTime1 + pt::minutes(1));
     BOOST_TEST(r_one_min->getRentDays() == 1);
     delete r_one_min;
 
-    Rent* r_almost_day = new Rent(7, testClient, testVehicle, testTime1);
+    RentPtr r_almost_day = new Rent(7, testClient, testVehicle, testTime1);
     r_almost_day->endRent(testTime1 + pt::hours(23) + pt::minutes(59));
     BOOST_TEST(r_almost_day->getRentDays() == 1);
     delete r_almost_day;
 
-    Rent* r_exact_24h = new Rent(8, testClient, testVehicle, testTime1);
+    RentPtr r_exact_24h = new Rent(8, testClient, testVehicle, testTime1);
     r_exact_24h->endRent(testTime1 + pt::hours(24));
     BOOST_TEST(r_exact_24h->getRentDays() == 2);
     delete r_exact_24h;
 
-    Rent* r_over_24h = new Rent(9, testClient, testVehicle, testTime1);
+    RentPtr r_over_24h = new Rent(9, testClient, testVehicle, testTime1);
     r_over_24h->endRent(testTime1 + pt::hours(24) + pt::minutes(1));
     BOOST_TEST(r_over_24h->getRentDays() == 2);
     delete r_over_24h;

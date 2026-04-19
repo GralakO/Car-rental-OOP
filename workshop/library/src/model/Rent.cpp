@@ -5,7 +5,7 @@
 #include <sstream>
 #include <algorithm>
 
-Rent::Rent(int id, Client* client, Vehicle* vehicle, pt::ptime beginTime) 
+Rent::Rent(int id, ClientPtr client, VehiclePtr vehicle, pt::ptime beginTime) 
     : id(id), client(client), vehicle(vehicle), rentCost(0) {
     
     if (beginTime.is_not_a_date_time()) {
@@ -30,10 +30,10 @@ Rent::~Rent() {}
 int Rent::getId() const { 
 return id; 
 }
-Client* Rent::getClient() const{ 
+ClientPtr Rent::getClient() const{ 
 return client; 
 }
-Vehicle* Rent::getVehicle() const{ 
+VehiclePtr Rent::getVehicle() const{ 
 return vehicle; }
 
 pt::ptime Rent::getBeginTime() const { 

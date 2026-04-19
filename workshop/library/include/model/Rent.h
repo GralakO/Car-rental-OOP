@@ -3,9 +3,8 @@
 
 #include <string>
 #include <boost/date_time.hpp>
+#include "typedefs.h"
 
-class Client;
-class Vehicle;
 
 namespace pt = boost::posix_time;
 
@@ -16,8 +15,8 @@ namespace pt = boost::posix_time;
 class Rent {
 private:
     int id;
-    Client* client;
-    Vehicle* vehicle;
+    ClientPtr client;
+    VehiclePtr vehicle;
     pt::ptime beginTime;
     pt::ptime endTime;
     int rentCost;
@@ -30,7 +29,7 @@ public:
      * @param vehicle wskaznik na wypozyczony pojazd
      * @param beginTime czas rozpoczecia wypozyczenia (domyslnie czas biezacy jesli not_a_date_time)
      */
-    Rent(int id, Client* client, Vehicle* vehicle, pt::ptime beginTime = pt::not_a_date_time);
+    Rent(int id, ClientPtr client, VehiclePtr vehicle, pt::ptime beginTime = pt::not_a_date_time);
     
     /**
      * @brief destruktor klasy Rent
@@ -53,13 +52,13 @@ public:
      * @brief pobiera wskaznik na klienta
      * @return Client* wskaznik na obiekt klienta
      */
-    Client* getClient() const;
+    ClientPtr getClient() const;
     
     /**
      * @brief pobiera wskaznik na pojazd
      * @return Vehicle* wskaznik na obiekt pojazdu
      */
-    Vehicle* getVehicle() const;
+    VehiclePtr getVehicle() const;
 
     /**
      * @brief zwraca czas rozpoczecia wypozyczenia
