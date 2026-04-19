@@ -20,6 +20,8 @@ private:
     std::string personalID;
     AddressPtr address;
     std::vector<RentPtr> currentRents;
+    
+    ClientTypePtr clientType; 
 
     /**
      * @brief Prywatny konstruktor domyslny.
@@ -38,7 +40,7 @@ public:
      * Przyklad uzycia:
      * \code Client clientexample("Jesse","Pinkman","90101012345",address); \endcode
      */
-    Client(const std::string& firstName, const std::string& lastName, const std::string& personalID, Address* address);
+    Client(const std::string& firstName, const std::string& lastName, const std::string& personalID, AddressPtr address, ClientTypePtr clientType = nullptr);
 
     /**
      * @brief Usuwa obiekt klienta i zwalnia zasoby.
@@ -76,6 +78,10 @@ public:
      * @return const std::vector<Rent*>& Referencja do wektora wypozyczen.
      */
     const std::vector<RentPtr>& getCurrentRents() const;
+
+    void setClientType(ClientTypePtr type);
+    int getMaxVehicles() const;
+    double applyDiscount(double price) const;
 
     /**
      * @brief Zwraca aktualne imie klienta.

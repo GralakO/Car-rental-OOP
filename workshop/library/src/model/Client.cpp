@@ -1,27 +1,35 @@
 #include "model/Client.h"
 #include "model/Rent.h"
+#include "model/ClientType.h"
+#include "model/Address.h"
 #include <iostream>
 #include <algorithm>
 
-#include "../../include/model/Address.h"
-
-Client::Client(const std::string& firstName, const std::string& lastName, const std::string& personalID, AddressPtr address)
-    : firstName(firstName), lastName(lastName), personalID(personalID), address(address) {
+Client::Client(const std::string& firstName, const std::string& lastName, const std::string& personalID, AddressPtr address, ClientTypePtr clientType)
+    : firstName(firstName), lastName(lastName), personalID(personalID), address(address), clientType(clientType) {
 }
 
-Client::~Client() {}
+Client::~Client() {
+    if (clientType != nullptr) {
+        delete clientType;
+    }
+}
 
 std::string Client::getInfo() const {
     std::string info = "Client: " + firstName + " " + lastName + " " + personalID;
+    if (clientType != nullptr) {
+        info += " [" + clientType->getInfo() + "]";
+    }
     if (address != nullptr) {
         info += " Address: " + address->getInfo();
     }
     return info;
 }
 
-AddressPtr Client::getAddress() const{
+AddressPtr Client::getAddress() const {
     return address;
 }
+
 void Client::setAddress(AddressPtr address) {
     if (address != nullptr) {
         this->address = address;
@@ -67,6 +75,22 @@ void Client::removeRent(RentPtr rent) {
         currentRents.erase(std::remove(currentRents.begin(), currentRents.end(), rent), currentRents.end());
     }
 }
+
 const std::vector<RentPtr>& Client::getCurrentRents() const {
     return currentRents;
+}
+
+void Client::setClientType(ClientTypePtr type) {
+    if (this->clientType != type) {
+        delete this->clientType;
+        this->clientType = type;
+    }
+}
+
+int Client::getMaxVehicles() const {
+    return clientType ? clientType->getMaxVehicles() : 1;
+}
+
+double Client::applyDiscount(double price) const {
+    return clientType ? clientType->applyDiscount(price) : 0.0;
 }

@@ -1,7 +1,6 @@
 #include "model/Rent.h"
 #include "model/Client.h"
 #include "model/Vehicle.h"
-#include "../../include/model/Rent.h"
 #include <sstream>
 #include <algorithm>
 
@@ -28,22 +27,27 @@ Rent::Rent(int id, ClientPtr client, VehiclePtr vehicle, pt::ptime beginTime)
 Rent::~Rent() {}
 
 int Rent::getId() const { 
-return id; 
+    return id; 
 }
-ClientPtr Rent::getClient() const{ 
-return client; 
+
+ClientPtr Rent::getClient() const { 
+    return client; 
 }
-VehiclePtr Rent::getVehicle() const{ 
-return vehicle; }
+
+VehiclePtr Rent::getVehicle() const { 
+    return vehicle; 
+}
 
 pt::ptime Rent::getBeginTime() const { 
-return beginTime; 
+    return beginTime; 
 }
+
 pt::ptime Rent::getEndTime() const { 
-return endTime; 
+    return endTime; 
 }
+
 int Rent::getRentCost() const { 
-return rentCost; 
+    return rentCost; 
 }
 
 int Rent::getRentDays() const {
@@ -75,13 +79,21 @@ void Rent::endRent(pt::ptime end) {
         this->endTime = actualEnd;
     }
 
-
-    if (vehicle != nullptr){
-        this->rentCost = getRentDays() * vehicle->getBasePrice();
+    if (vehicle != nullptr) {
         vehicle->setRented(false);
     }
 
-    if (client != nullptr){
+    if (vehicle != nullptr && client != nullptr) {
+        double rawPrice = getRentDays() * vehicle->getActualRentalPrice();
+        double discount = client->applyDiscount(rawPrice);
+        this->rentCost = static_cast<int>(rawPrice - discount);
+        
+        if (this->rentCost < 0) {
+            this->rentCost = 0;
+        }
+    }
+
+    if (client != nullptr) {
         client->removeRent(this);
     }
 }
@@ -89,8 +101,8 @@ void Rent::endRent(pt::ptime end) {
 std::string Rent::getInfo() const {
     std::stringstream ss;
     ss << "Id wypozyczenia:" << id 
-       << "\nPoczatek"<<beginTime 
+       << "\nPoczatek" << beginTime 
        << "\nKoniec: " << endTime 
-       << "\nKoszt: " <<rentCost;
+       << "\nKoszt: " << rentCost;
     return ss.str();
 }

@@ -3,6 +3,7 @@
 #include "model/Rent.h"
 #include "model/Client.h"
 #include "model/Bicycle.h"
+#include "model/ClientType.h"
 #include "model/Address.h"
 #include "typedefs.h"
 
@@ -105,6 +106,30 @@ BOOST_AUTO_TEST_CASE(GetRentDaysTest) {
     r_over_24h->endRent(testTime1 + pt::hours(24) + pt::minutes(1));
     BOOST_TEST(r_over_24h->getRentDays() == 2);
     delete r_over_24h;
+}
+
+BOOST_AUTO_TEST_CASE(RentCostPositiveTest) {
+    ClientPtr platClient = new Client("A", "B", "123", testAddress, new Platinum());
+    VehiclePtr bike = new Bicycle("ROWER1", 100);
+    RentPtr rent = new Rent(1, platClient, bike, testTime1);
+    rent->endRent(testTime1 + pt::hours(48)); 
+
+    BOOST_TEST(rent->getRentDays() == 3);
+    BOOST_TEST(rent->getRentCost() == 270); 
+
+    delete rent; delete platClient; delete bike;
+}
+
+BOOST_AUTO_TEST_CASE(RentCostNegativeTest) {
+    ClientPtr bronzeClient = new Client("A", "B", "123", testAddress, new Bronze());
+    VehiclePtr cheapBike = new Bicycle("ROWER2", 1); 
+    RentPtr rent = new Rent(2, bronzeClient, cheapBike, testTime1);
+    rent->endRent(testTime1 + pt::hours(24)); 
+
+    BOOST_TEST(rent->getRentDays() == 2);
+    BOOST_TEST(rent->getRentCost() == 0); 
+
+    delete rent; delete bronzeClient; delete cheapBike;
 }
 
 BOOST_AUTO_TEST_SUITE_END()

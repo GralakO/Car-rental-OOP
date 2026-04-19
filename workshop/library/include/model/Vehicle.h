@@ -1,130 +1,81 @@
-//
-// Created by brudson on 3/14/26.
-//
-#ifndef CLIENT_H
-#define CLIENT_H
+#ifndef VEHICLE_H
+#define VEHICLE_H
 
 #include <string>
-#include <vector>
-#include "typedefs.h"
-
 
 /**
- * @class Client
- * @brief Klasa reprezentujaca klienta wypozyczalni.
+ * @class Vehicle
+ * @brief Abstrakcyjna klasa bazowa reprezentujaca pojazd w systemie wypozyczalni.
  */
-class Client {
+class Vehicle {
 private:
-    std::string firstName;
-    std::string lastName;
-    std::string personalID;
-    AddressPtr address;
-    std::vector<RentPtr> currentRents;
-
-    /**
-     * @brief Prywatny konstruktor domyslny.
-     * Uniemozliwia utworzenie klienta bez podania danych.
-     */
-    Client();
+    std::string plateNumber;
+    int basePrice;
+    bool rented;
 
 public:
     /**
-     * @brief Konstruktor parametrowy klienta.
-     * @param firstName Imie klienta.
-     * @param lastName Nazwisko klienta.
-     * @param personalID PESEL klienta.
-     * @param address Wskaznik na obiekt adresu klienta.
-     * @note Wynik poprawnego wykonania: wszystkie pola beda zainicjalizowane.
-     * Przyklad uzycia:
-     * \code Client clientexample("Jesse","Pinkman","90101012345",address); \endcode
+     * @brief Konstruktor parametrowy klasy Vehicle.
+     * @param plateNumber Numer rejestracyjny pojazdu.
+     * @param basePrice Bazowa cena za dobe wypozyczenia.
+     * @note Kontrakt: Jesli basePrice jest ujemny, zostanie ustawiony na 0. Jesli plateNumber jest pusty, zostanie ustawiony na 123456.
      */
-    Client(const std::string& firstName, const std::string& lastName, const std::string& personalID, Address* address);
+    Vehicle(const std::string& plateNumber, int basePrice);
 
     /**
-     * @brief Usuwa obiekt klienta i zwalnia zasoby.
+     * @brief Czysto wirtualny destruktor klasy Vehicle.
+     * Czyni klase abstrakcyjna, uniemozliwiajac jej bezposrednie tworzenie.
      */
-    ~Client();
+    virtual ~Vehicle() = 0;
 
     /**
-     * @brief Zwraca sformatowane podstawowe informacje o kliencie.
-     * @return std::string Lancuch znakow zawierajacy imie, nazwisko i PESEL.
-     * Przyklad uzycia:
-     * \code std::string info = clientExample.getInfo(); \endcode
+     * @brief Zwraca sformatowane informacje o pojezdzie.
+     * @return std::string Lancuch znakow z danymi pojazdu.
      */
-    std::string getInfo() const;
+    virtual std::string getInfo() const;
 
     /**
-     * @brief Zwraca pelne informacje o kliencie, wlacznie z adresem.
-     * @return std::string Lancuch znakow z danymi klienta i jego adresem.
+     * @brief Czysto wirtualna metoda obliczajaca rzeczywista cene wypozyczenia.
+     * @return double Wyliczona cena w zaleznosci od typu pojazdu.
      */
-    std::string getFullInfo() const;
-    
-    /**
-     * @brief Dodaje wypozyczenie do listy biezacych wypozyczen klienta.
-     * @param rent Wskaznik na obiekt wypozyczenia.
-     */
-    void addRent(RentPtr rent);
+    virtual double getActualRentalPrice() const = 0;
 
     /**
-     * @brief Usuwa wypozyczenie z listy biezacych wypozyczen klienta.
-     * @param rent Wskaznik na obiekt wypozyczenia do usuniecia.
+     * @brief Zwraca numer rejestracyjny pojazdu.
+     * @return const std::string& Wartosc pola plateNumber.
      */
-    void removeRent(RentPtr rent);
+    const std::string& getPlateNumber() const;
 
     /**
-     * @brief Zwraca wektor biezacych wypozyczen klienta.
-     * @return const std::vector<Rent*>& Referencja do wektora wypozyczen.
+     * @brief Ustawia nowy numer rejestracyjny.
+     * @param plateNumber Nowy numer rejestracyjny pojazdu.
      */
-    const std::vector<RentPtr>& getCurrentRents() const;
+    void setPlateNumber(const std::string& plateNumber);
 
     /**
-     * @brief Zwraca aktualne imie klienta.
-     * @return const std::string& Wartosc pola firstName.
+     * @brief Zwraca cene bazowa.
+     * @return int Wartosc pola basePrice.
      */
-    const std::string& getFirstName() const;
+    int getBasePrice() const;
 
     /**
-     * @brief Zwraca aktualne nazwisko klienta.
-     * @return const std::string& Wartosc pola lastName.
+     * @brief Ustawia nowa cene bazowa.
+     * @param basePrice Nowa cena bazowa wypozyczenia.
      */
-    const std::string& getLastName() const;
+    void setBasePrice(int basePrice);
 
     /**
-     * @brief Zwraca numer PESEL klienta.
-     * @return const std::string& Wartosc pola personalID.
+     * @brief Sprawdza, czy pojazd jest aktualnie wypozyczony.
+     * @return true Jesli pojazd jest zajety.
+     * @return false Jesli pojazd jest dostepny.
      */
-    const std::string& getPersonalID() const;
+    bool isRented() const;
 
     /**
-     * @brief Zwraca wskaznik na adres przypisany do klienta.
-     * @return Address* Wskaznik na obiekt adresu.
+     * @brief Zmienia status wypozyczenia pojazdu.
+     * @param rented Nowy status wypozyczenia.
      */
-    AddressPtr getAddress() const;
-
-    /**
-     * @brief Przypisuje nowy adres do klienta.
-     * @param address Wskaznik na nowy obiekt adresu.
-     */
-    void setAddress(AddressPtr address);
-
-    /**
-     * @brief Zmienia imie klienta.
-     * @param firstName Nowe imie klienta.
-     * @note Kontrakt: Imie zostanie zmienione tylko wtedy, gdy przekazany napis nie jest pusty.
-     * W przeciwnym razie stara wartosc zostaje zachowana.
-     * Przyklad uzycia:
-     * \code clientExample.setFirstName("Saul"); \endcode
-     */
-    void setFirstName(const std::string& firstName);
-
-    /**
-     * @brief Zmienia nazwisko klienta.
-     * @param lastName Nowe nazwisko klienta.
-     * @note Kontrakt: Nazwisko zostanie zmienione tylko pod warunkiem, ze parametr nie jest pusty.
-     * Przyklad uzycia:
-     * \code clientExample.setLastName("Goodman"); \endcode
-     */
-    void setLastName(const std::string& lastName);
+    void setRented(bool rented);
 };
 
 #endif

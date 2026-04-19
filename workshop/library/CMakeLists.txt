@@ -12,6 +12,7 @@ set(SOURCE_FILES
 	src/model/MotorVehicle.cpp
 	src/model/Moped.cpp
 	src/model/Car.cpp
+	src/model/ClientType.cpp
         include/model/Client.h
         include/model/Address.h
 		include/model/Rent.h
@@ -20,6 +21,7 @@ set(SOURCE_FILES
 		include/model/MotorVehicle.h
 		include/model/Moped.h
 		include/model/Car.h
+		include/model/ClientType.h
 )
 
 # Utwórz bibliotekę typu STATIC, SHARED albo MODULE ze wskazanych źródeł
