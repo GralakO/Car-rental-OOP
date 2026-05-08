@@ -7,6 +7,7 @@
 /**
  * @class Vehicle
  * @brief Abstrakcyjna klasa bazowa reprezentujaca pojazd w systemie wypozyczalni.
+ * Stanowi fundament dla bardziej szczegolowych typow pojazdow (np. Rower, Samochod).
  */
 class Vehicle : public std::enable_shared_from_this<Vehicle> {
 private:
@@ -19,31 +20,32 @@ public:
      * @brief Konstruktor parametrowy klasy Vehicle.
      * @param plateNumber Numer rejestracyjny pojazdu.
      * @param basePrice Bazowa cena za dobe wypozyczenia.
-     * @note Kontrakt: Jesli basePrice jest ujemny, zostanie ustawiony na 0. Jesli plateNumber jest pusty, zostanie ustawiony na 123456.
+     * @note Kontrakt: Jesli basePrice jest ujemny, zostanie automatycznie skorygowany na 0.
+     * Jesli plateNumber jest pusty, zostanie ustawiony bezpieczny odpowiednik (np. 123456).
      */
     Vehicle(const std::string& plateNumber, int basePrice);
 
     /**
      * @brief Czysto wirtualny destruktor klasy Vehicle.
-     * Czyni klase abstrakcyjna, uniemozliwiajac jej bezposrednie tworzenie.
+     * Czyni klase abstrakcyjna, uniemozliwiajac bezposrednie tworzenie obiektow typu Vehicle.
      */
     virtual ~Vehicle() = 0;
 
     /**
      * @brief Zwraca sformatowane informacje o pojezdzie.
-     * @return std::string Lancuch znakow z danymi pojazdu.
+     * @return std::string Lancuch znakow z danymi pojazdu (nr rejestracyjny, cena, status).
      */
     virtual std::string getInfo() const;
 
     /**
      * @brief Czysto wirtualna metoda obliczajaca rzeczywista cene wypozyczenia.
-     * @return double Wyliczona cena w zaleznosci od typu pojazdu.
+     * @return double Wyliczona cena w zaleznosci od specyfiki konkretnego typu pojazdu.
      */
     virtual double getActualRentalPrice() const = 0;
 
     /**
      * @brief Zwraca numer rejestracyjny pojazdu.
-     * @return const std::string& Wartosc pola plateNumber.
+     * @return const std::string& Wartosc przypisanego numeru rejestracyjnego.
      */
     const std::string& getPlateNumber() const;
 
@@ -54,8 +56,8 @@ public:
     void setPlateNumber(const std::string& plateNumber);
 
     /**
-     * @brief Zwraca cene bazowa.
-     * @return int Wartosc pola basePrice.
+     * @brief Zwraca cene bazowa pojazdu.
+     * @return int Wartosc pola bazowej ceny za dobe.
      */
     int getBasePrice() const;
 
@@ -74,7 +76,7 @@ public:
 
     /**
      * @brief Zmienia status wypozyczenia pojazdu.
-     * @param rented Nowy status wypozyczenia.
+     * @param rented Nowy status (true - wypozyczony, false - wolny).
      */
     void setRented(bool rented);
 };

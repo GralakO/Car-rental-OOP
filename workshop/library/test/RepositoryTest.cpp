@@ -1,5 +1,5 @@
 #include <boost/test/unit_test.hpp>
-#include "repositories/StorageContainer.h"
+#include "StorageContainer.h"
 #include "model/Client.h"
 
 bool findWalterPredicate(ClientPtr c) {

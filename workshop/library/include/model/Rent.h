@@ -2,17 +2,18 @@
 #define RENT_H
 
 #include <string>
+#include <memory>
 #include <boost/date_time.hpp>
 #include "typedefs.h"
-
 
 namespace pt = boost::posix_time;
 
 /**
  * @class Rent
- * @brief klasa reprezentujaca wypozyczenie pojazdu przez klienta
+ * @brief Klasa reprezentujaca wypozyczenie pojazdu przez klienta.
+ * Przechowuje informacje o dacie startu, konca oraz wiaze klienta z wybranym pojazdem.
  */
-class Rent : public std::enable_shared_from_this<Rent>{
+class Rent : public std::enable_shared_from_this<Rent> {
 private:
     int id;
     std::weak_ptr<Client> client;
@@ -23,70 +24,73 @@ private:
 
 public:
     /**
-     * @brief konstruktor obiektu klasy Rent
-     * @param id unikalny identyfikator wypozyczenia
-     * @param client wskaznik na klienta dokonujacego wypozyczenia
-     * @param vehicle wskaznik na wypozyczony pojazd
-     * @param beginTime czas rozpoczecia wypozyczenia (domyslnie czas biezacy jesli not_a_date_time)
+     * @brief Konstruktor obiektu klasy Rent.
+     * @param id Unikalny identyfikator wypozyczenia.
+     * @param client Wspoldzielony wskaznik (ClientPtr) na klienta dokonujacego wypozyczenia.
+     * @param vehicle Wspoldzielony wskaznik (VehiclePtr) na wypozyczany pojazd.
+     * @param beginTime Czas rozpoczecia wypozyczenia (domyslnie czas biezacy, jesli przekazano not_a_date_time).
+     * @note Kontrakt: Tworzenie wypozyczenia automatycznie ustawia status pojazdu jako wypozyczony.
      */
     Rent(int id, ClientPtr client, VehiclePtr vehicle, pt::ptime beginTime = pt::not_a_date_time);
 
     /**
-     * @brief destruktor klasy Rent
+     * @brief Destruktor klasy Rent.
      */
     ~Rent();
 
     /**
-     * @brief pobiera informacje o wypozyczeniu
-     * @return std::string dane wypozyczenia w formacie tekstowym
+     * @brief Pobiera informacje o wypozyczeniu.
+     * @return std::string Dane wypozyczenia (czas trwania, koszt, id) w formacie tekstowym.
      */
     std::string getInfo() const;
 
     /**
-     * @brief zwraca id wypozyczenia
-     * @return int identyfikator
+     * @brief Zwraca unikalne ID wypozyczenia.
+     * @return int Identyfikator wypozyczenia.
      */
     int getId() const;
 
     /**
-     * @brief pobiera wskaznik na klienta
-     * @return Client* wskaznik na obiekt klienta
+     * @brief Pobiera wskaznik na klienta.
+     * Konwertuje wewnetrzny slaby wskaznik (weak_ptr) na wspoldzielony (shared_ptr).
+     * @return ClientPtr Wspoldzielony wskaznik na obiekt klienta.
      */
     ClientPtr getClient() const;
 
     /**
-     * @brief pobiera wskaznik na pojazd
-     * @return Vehicle* wskaznik na obiekt pojazdu
+     * @brief Pobiera wskaznik na przypisany pojazd.
+     * @return VehiclePtr Wspoldzielony wskaznik na obiekt pojazdu.
      */
     VehiclePtr getVehicle() const;
 
     /**
-     * @brief zwraca czas rozpoczecia wypozyczenia
-     * @return pt::ptime czas rozpoczecia
+     * @brief Zwraca czas rozpoczecia wypozyczenia.
+     * @return pt::ptime Czas rozpoczecia (obiekt posix_time).
      */
     pt::ptime getBeginTime() const;
 
     /**
-     * @brief zwraca czas zakonczenia wypozyczenia
-     * @return pt::ptime czas zakonczenia
+     * @brief Zwraca czas zakonczenia wypozyczenia.
+     * @return pt::ptime Czas zakonczenia (moze zwracac not_a_date_time jesli wypozyczenie wciaz trwa).
      */
     pt::ptime getEndTime() const;
 
     /**
-     * @brief oblicza liczbe dni wypozyczenia
-     * @return int liczba rozpoczetych dob wypozyczenia
+     * @brief Oblicza liczbe dni trwania wypozyczenia.
+     * @return int Liczba rozpoczetych dob wypozyczenia. Zwraca 0, jesli wypozyczenie sie jeszcze nie zakonczylo.
      */
     int getRentDays() const;
 
     /**
-     * @brief zwraca calkowity koszt wypozyczenia
-     * @return int koszt w zaleznosci od liczby dni i ceny pojazdu
+     * @brief Zwraca calkowity koszt wypozyczenia po uwzglednieniu znizek klienta.
+     * @return int Ostateczny koszt. Zwraca 0, jesli wypozyczenie trwa.
      */
     int getRentCost() const;
 
     /**
-     * @brief konczy wypozyczenie i ustala czas zakonczenia
-     * @param endTime czas zakonczenia (domyslnie czas biezacy jesli not_a_date_time)
+     * @brief Konczy wypozyczenie, zwalnia pojazd i ustala ostateczny koszt.
+     * @param endTime Czas zakonczenia (domyslnie czas biezacy, jesli przekazano not_a_date_time).
+     * @note Kontrakt: Metoda zmienia status pojazdu na wolny oraz wykorzystuje typ klienta do kalkulacji zrabatowanego kosztu.
      */
     void endRent(pt::ptime endTime = pt::not_a_date_time);
 };

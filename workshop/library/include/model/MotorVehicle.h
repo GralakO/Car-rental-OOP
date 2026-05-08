@@ -19,12 +19,12 @@ public:
      * @param engineDisplacement Pojemnosc silnika w centymetrach szesciennych.
      */
     MotorVehicle(const std::string& plateNumber, int basePrice, int engineDisplacement);
-    
+
     /**
      * @brief Czysto wirtualny destruktor wymuszajacy abstrakcyjnosc klasy MotorVehicle.
      */
-    virtual ~MotorVehicle() = 0; 
-    
+    virtual ~MotorVehicle() = 0;
+
     /**
      * @brief Oblicza cene wypozyczenia modyfikujac cene bazowa na podstawie silnika.
      * @return double Rzeczywista cena po uwzglednieniu mnoznika pojemnosci.
