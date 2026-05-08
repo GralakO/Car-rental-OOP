@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.5)
 
 project(Program)
 
+add_compile_options(-Wall -Wextra -Werror)
+
 # Ustaw we własnej zmiennej SOURCE_FILES zbiór plików źródłowych projektu
 set(SOURCE_FILES src/main.cpp)
 
