@@ -12,10 +12,10 @@ namespace pt = boost::posix_time;
  * @class Rent
  * @brief klasa reprezentujaca wypozyczenie pojazdu przez klienta
  */
-class Rent {
+class Rent : public std::enable_shared_from_this<Rent>{
 private:
     int id;
-    ClientPtr client;
+    std::weak_ptr<Client> client;
     VehiclePtr vehicle;
     pt::ptime beginTime;
     pt::ptime endTime;

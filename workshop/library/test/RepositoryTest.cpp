@@ -23,7 +23,7 @@ BOOST_AUTO_TEST_CASE(AddAndSizeTest) {
     ClientRepository* repo = container->getClientRepository();
     int initialSize = repo->size();
 
-    repo->add(nullptr); // tu powinno zignorowac (jesli dobrze napisalem)
+    repo->add(nullptr);
     BOOST_TEST(repo->size() == initialSize);
 }
 

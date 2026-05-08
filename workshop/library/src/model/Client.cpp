@@ -10,9 +10,6 @@ Client::Client(const std::string& firstName, const std::string& lastName, const 
 }
 
 Client::~Client() {
-    if (clientType != nullptr) {
-        delete clientType;
-    }
 }
 
 std::string Client::getInfo() const {
@@ -82,7 +79,6 @@ const std::vector<RentPtr>& Client::getCurrentRents() const {
 
 void Client::setClientType(ClientTypePtr type) {
     if (this->clientType != type) {
-        delete this->clientType;
         this->clientType = type;
     }
 }

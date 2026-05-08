@@ -25,13 +25,11 @@ struct TestSuiteClientFixture {
     AddressPtr testaddress2;
 
     TestSuiteClientFixture() {
-        testaddress1 = new Address("Albuquerque", "Negra Arroyo Lane", "308");
-        testaddress2 = new Address("Albuquerque", "Margarita St", "104");
+        testaddress1 = std::make_shared<Address>("Albuquerque", "Negra Arroyo Lane", "308");
+        testaddress2 = std::make_shared<Address>("Albuquerque", "Margarita St", "104");
     }
 
     ~TestSuiteClientFixture() {
-        delete testaddress1;
-        delete testaddress2;
     }
 };
 
@@ -58,14 +56,12 @@ BOOST_AUTO_TEST_CASE(ParamTest) {
     const std::string last = "Fring";
     const std::string pesel = "12345678901";
 
-    ClientPtr c = new Client(first, last, pesel, testaddress1);
+    ClientPtr c = std::make_shared<Client>(first, last, pesel, testaddress1);
 
     BOOST_TEST(c->getFirstName() == first);
     BOOST_TEST(c->getLastName() == last);
     BOOST_TEST(c->getPersonalID() == pesel);
     BOOST_TEST(c->getAddress() == testaddress1);
-    
-    delete c;
 }
 
 /**
@@ -73,13 +69,12 @@ BOOST_AUTO_TEST_CASE(ParamTest) {
  * @details sprawdza czy metoda setFirstName poprawnie aktualizuje imie klienta
  */
 BOOST_AUTO_TEST_CASE(FirstNamePositive) {
-    ClientPtr c = new Client("Jesse", "Pinkman", "12345678901", testaddress1);
+    ClientPtr c = std::make_shared<Client>("Jesse", "Pinkman", "12345678901", testaddress1);
 
     const std::string newName = "Adam";
     c->setFirstName(newName);
 
     BOOST_TEST(c->getFirstName() == newName);
-    delete c;
 }
 
 /**
@@ -87,14 +82,13 @@ BOOST_AUTO_TEST_CASE(FirstNamePositive) {
  * @details sprawdza zachowanie systemu przy probie ustawienia pustego imienia
  */
 BOOST_AUTO_TEST_CASE(FirstNameNegative) {
-    ClientPtr c = new Client("Jesse", "Pinkman", "12345678901", testaddress1);
-    
-    std::string oldName = c->getFirstName(); 
-    
-    c->setFirstName(""); 
-    
+    ClientPtr c = std::make_shared<Client>("Jesse", "Pinkman", "12345678901", testaddress1);
+
+    std::string oldName = c->getFirstName();
+
+    c->setFirstName("");
+
     BOOST_TEST(c->getFirstName() == oldName);
-    delete c;
 }
 
 /**
@@ -102,13 +96,12 @@ BOOST_AUTO_TEST_CASE(FirstNameNegative) {
  * @details sprawdza czy metoda setLastName poprawnie aktualizuje nazwisko klienta
  */
 BOOST_AUTO_TEST_CASE(LastNamePositive) {
-    ClientPtr c = new Client("Jesse", "Pinkman", "12345678901", testaddress1);
+    ClientPtr c = std::make_shared<Client>("Jesse", "Pinkman", "12345678901", testaddress1);
 
     const std::string newName = "Blueman";
     c->setLastName(newName);
 
     BOOST_TEST(c->getLastName() == newName);
-    delete c;
 }
 
 /**
@@ -116,21 +109,20 @@ BOOST_AUTO_TEST_CASE(LastNamePositive) {
  * @details sprawdza zachowanie systemu przy probie ustawienia pustego nazwiska
  */
 BOOST_AUTO_TEST_CASE(LastNameNegative) {
-    ClientPtr c = new Client("Jesse", "Pinkman", "12345678901", testaddress1);
-    
+    ClientPtr c = std::make_shared<Client>("Jesse", "Pinkman", "12345678901", testaddress1);
+
     std::string oldName = c->getLastName();
     c->setLastName("");
-    
+
     BOOST_TEST(c->getLastName() == oldName);
-    delete c;
 }
 
 /**
 * @test scenariusze dla zmiany adresu (dodany test)
 */
 BOOST_AUTO_TEST_CASE(AddressSettersTest) {
-    ClientPtr c = new Client("Jesse", "Pinkman", "12345678901", testaddress1);
-    
+    ClientPtr c = std::make_shared<Client>("Jesse", "Pinkman", "12345678901", testaddress1);
+
     //zmianka na inny address
     c->setAddress(testaddress2);
     BOOST_TEST(c->getAddress() == testaddress2);
@@ -138,33 +130,26 @@ BOOST_AUTO_TEST_CASE(AddressSettersTest) {
     // Test negatywny - proba przypisania pustego wskaznika (nullptr)
     c->setAddress(nullptr);
     BOOST_TEST(c->getAddress() == testaddress2); // Wskaznik powinien zostac bez zmian
-    
-    delete c;
 }
 
 BOOST_AUTO_TEST_CASE(ClientTypePositiveTest) {
-    ClientPtr c1 = new Client("Saul", "Goodman", "111", testaddress1, new Bronze());
+    ClientPtr c1 = std::make_shared<Client>("Saul", "Goodman", "111", testaddress1, std::make_shared<Bronze>());
     BOOST_TEST(c1->getMaxVehicles() == 2);
     BOOST_TEST(c1->applyDiscount(100.0) == 3.0);
 
-    ClientPtr c2 = new Client("Mike", "Ehrmantraut", "222", testaddress1, new Diamond());
+    ClientPtr c2 = std::make_shared<Client>("Mike", "Ehrmantraut", "222", testaddress1, std::make_shared<Diamond>());
     BOOST_TEST(c2->getMaxVehicles() == 10);
     BOOST_TEST(c2->applyDiscount(100.0) == 10.0);
     BOOST_TEST(c2->applyDiscount(600.0) == 240.0);
-
-    delete c1; 
-    delete c2;
 }
 
 BOOST_AUTO_TEST_CASE(ClientTypeNegativeAndChangeTest) {
-    ClientPtr client = new Client("Todd", "Alquist", "333", testaddress1, nullptr);
+    ClientPtr client = std::make_shared<Client>("Todd", "Alquist", "333", testaddress1, nullptr);
     BOOST_TEST(client->getMaxVehicles() == 1);
     BOOST_TEST(client->applyDiscount(100.0) == 0.0);
 
-    client->setClientType(new Gold());
+    client->setClientType(std::make_shared<Gold>());
     BOOST_TEST(client->applyDiscount(-100.0) == -5.0);
-
-    delete client;
 }
 
 BOOST_AUTO_TEST_SUITE_END()

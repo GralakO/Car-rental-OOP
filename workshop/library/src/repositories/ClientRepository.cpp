@@ -11,9 +11,6 @@ namespace {
 }
 
 ClientRepository::~ClientRepository() {
-    for (auto client : clients) {
-        delete client;
-    }
     clients.clear();
 }
 
@@ -32,10 +29,6 @@ void ClientRepository::add(ClientPtr client) {
 
 void ClientRepository::remove(ClientPtr client) {
     if (client != nullptr) {
-        auto it = std::find(clients.begin(), clients.end(), client);
-        if (it != clients.end()) {
-            delete *it;
-        }
         clients.erase(std::remove(clients.begin(), clients.end(), client), clients.end());
     }
 }

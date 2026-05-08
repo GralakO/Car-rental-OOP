@@ -11,9 +11,6 @@ namespace {
 }
 
 RentRepository::~RentRepository() {
-    for (auto rent : rents) {
-        delete rent;
-    }
     rents.clear();
 }
 
@@ -32,10 +29,6 @@ void RentRepository::add(RentPtr rent) {
 
 void RentRepository::remove(RentPtr rent) {
     if (rent != nullptr) {
-        auto it = std::find(rents.begin(), rents.end(), rent);
-        if (it != rents.end()) {
-            delete *it;
-        }
         rents.erase(std::remove(rents.begin(), rents.end(), rent), rents.end());
     }
 }

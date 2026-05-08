@@ -11,25 +11,23 @@ StorageContainer::StorageContainer() {
     vehicleRepository = new VehicleRepository();
     rentRepository = new RentRepository();
 
-    // Wypelnianie danymi
-    AddressPtr a1 = new Address("Lodz", "Piotrkowska", "1");
-    AddressPtr a2 = new Address("Warszawa", "Wiejska", "2");
-    addresses.push_back(a1);
-    addresses.push_back(a2);
+    AddressPtr a1 = std::make_shared<Address>("Lodz", "Piotrkowska", "1");
+    AddressPtr a2 = std::make_shared<Address>("Warszawa", "Wiejska", "2");
 
-    ClientPtr c1 = new Client("Walter", "White", "12345678901", a1, new Default());
-    ClientPtr c2 = new Client("Jesse", "Pinkman", "09876543210", a2, new Default());
+    ClientPtr c1 = std::make_shared<Client>("Walter", "White", "12345678901", a1, std::make_shared<Default>());
+    ClientPtr c2 = std::make_shared<Client>("Jesse", "Pinkman", "09876543210", a2, std::make_shared<Default>());
 
     clientRepository->add(c1);
     clientRepository->add(c2);
 
-    VehiclePtr v1 = new Bicycle("ROWER1", 100);
-    VehiclePtr v2 = new Car("AUTO1", 200, 1500, SegmentType::B);
+    VehiclePtr v1 = std::make_shared<Bicycle>("ROWER1", 100);
+    VehiclePtr v2 = std::make_shared<Car>("AUTO1", 200, 1500, SegmentType::B);
 
     vehicleRepository->add(v1);
     vehicleRepository->add(v2);
 
-    RentPtr r1 = new Rent(1, c1, v1, boost::posix_time::second_clock::local_time());
+    RentPtr r1 = std::make_shared<Rent>(1, c1, v1, boost::posix_time::second_clock::local_time());
+    c1->addRent(r1);
     rentRepository->add(r1);
 }
 
@@ -37,10 +35,6 @@ StorageContainer::~StorageContainer() {
     delete rentRepository;
     delete clientRepository;
     delete vehicleRepository;
-
-    for(auto addr : addresses) {
-        delete addr;
-    }
 }
 
 ClientRepository* StorageContainer::getClientRepository() const { return clientRepository; }

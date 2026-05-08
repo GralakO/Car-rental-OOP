@@ -11,9 +11,6 @@ namespace {
 }
 
 VehicleRepository::~VehicleRepository() {
-    for (auto vehicle : vehicles) {
-        delete vehicle;
-    }
     vehicles.clear();
 }
 
@@ -32,10 +29,6 @@ void VehicleRepository::add(VehiclePtr vehicle) {
 
 void VehicleRepository::remove(VehiclePtr vehicle) {
     if (vehicle != nullptr) {
-        auto it = std::find(vehicles.begin(), vehicles.end(), vehicle);
-        if (it != vehicles.end()) {
-            delete *it;
-        }
         vehicles.erase(std::remove(vehicles.begin(), vehicles.end(), vehicle), vehicles.end());
     }
 }
