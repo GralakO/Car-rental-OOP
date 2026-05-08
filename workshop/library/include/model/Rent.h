@@ -30,7 +30,7 @@ public:
      * @param beginTime czas rozpoczecia wypozyczenia (domyslnie czas biezacy jesli not_a_date_time)
      */
     Rent(int id, ClientPtr client, VehiclePtr vehicle, pt::ptime beginTime = pt::not_a_date_time);
-    
+
     /**
      * @brief destruktor klasy Rent
      */
@@ -47,13 +47,13 @@ public:
      * @return int identyfikator
      */
     int getId() const;
-    
+
     /**
      * @brief pobiera wskaznik na klienta
      * @return Client* wskaznik na obiekt klienta
      */
     ClientPtr getClient() const;
-    
+
     /**
      * @brief pobiera wskaznik na pojazd
      * @return Vehicle* wskaznik na obiekt pojazdu
@@ -65,19 +65,19 @@ public:
      * @return pt::ptime czas rozpoczecia
      */
     pt::ptime getBeginTime() const;
-    
+
     /**
      * @brief zwraca czas zakonczenia wypozyczenia
      * @return pt::ptime czas zakonczenia
      */
     pt::ptime getEndTime() const;
-    
+
     /**
      * @brief oblicza liczbe dni wypozyczenia
      * @return int liczba rozpoczetych dob wypozyczenia
      */
     int getRentDays() const;
-    
+
     /**
      * @brief zwraca calkowity koszt wypozyczenia
      * @return int koszt w zaleznosci od liczby dni i ceny pojazdu

@@ -22,6 +22,14 @@ set(SOURCE_FILES
 		include/model/Moped.h
 		include/model/Car.h
 		include/model/ClientType.h
+		    src/repositories/ClientRepository.cpp
+			src/repositories/VehicleRepository.cpp
+			src/repositories/RentRepository.cpp
+			src/repositories/StorageContainer.cpp
+			    include/repositories/ClientRepository.h
+				include/repositories/VehicleRepository.h
+				include/repositories/RentRepository.h
+				include/repositories/StorageContainer.h
 )
 
 # Utwórz bibliotekę typu STATIC, SHARED albo MODULE ze wskazanych źródeł
@@ -47,6 +55,7 @@ test/ClientTest.cpp
 test/AddressTest.cpp
 test/RentTest.cpp
 test/VehicleTest.cpp
+test/RepositoryTest.cpp
 )
 
 add_executable (LibraryTester ${SOURCE_TEST_FILES})
@@ -54,7 +63,7 @@ add_executable (LibraryTester ${SOURCE_TEST_FILES})
 #dołącz bibliotekę z testowanymi klasami oraz bibliotekę boost.test do programu testów
 target_link_libraries (LibraryTester
         Library
-        ${Boost_LIBRARIES}	
+        ${Boost_LIBRARIES}
 )
 
 #dodaj test LibraryTest. Instrukcji cmake add_test może być wiele.

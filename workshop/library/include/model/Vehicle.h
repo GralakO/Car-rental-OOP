@@ -7,7 +7,7 @@
  * @class Vehicle
  * @brief Abstrakcyjna klasa bazowa reprezentujaca pojazd w systemie wypozyczalni.
  */
-class Vehicle {
+class Vehicle : public std::enable_shared_from_this<Vehicle> {
 private:
     std::string plateNumber;
     int basePrice;

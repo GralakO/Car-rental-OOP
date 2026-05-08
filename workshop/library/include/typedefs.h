@@ -1,6 +1,8 @@
 #ifndef TYPEDEFS_H
 #define TYPEDEFS_H
 
+#include <memory>
+
 class Address;
 class Client;
 class Rent;
@@ -11,15 +13,18 @@ class Moped;
 class Car;
 class ClientType;
 
-typedef Client *ClientPtr; 
-typedef Address *AddressPtr; 
-typedef Rent *RentPtr;
-typedef Vehicle *VehiclePtr; 
-typedef MotorVehicle *MotorVehiclePtr; 
-typedef Bicycle *BicyclePtr; 
-typedef Moped *MopedPtr; 
-typedef Car *CarPtr; 
-typedef ClientType *ClientTypePtr;
+typedef std::shared_ptr<Client> ClientPtr;
+typedef std::shared_ptr<Address> AddressPtr;
+typedef std::shared_ptr<Rent> RentPtr;
+typedef std::shared_ptr<Vehicle> VehiclePtr;
+typedef std::shared_ptr<MotorVehicle> MotorVehiclePtr;
+typedef std::shared_ptr<Bicycle> BicyclePtr;
+typedef std::shared_ptr<Moped> MopedPtr;
+typedef std::shared_ptr<Car> CarPtr;
+typedef std::shared_ptr<ClientType> ClientTypePtr;
 
+typedef bool (*ClientPredicate)(ClientPtr);
+typedef bool (*VehiclePredicate)(VehiclePtr);
+typedef bool (*RentPredicate)(RentPtr);
 
-#endif //TYPEDEFS_H
+#endif

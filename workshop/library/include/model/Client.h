@@ -4,6 +4,7 @@
 #ifndef CLIENT_H
 #define CLIENT_H
 
+#include <memory>
 #include <string>
 #include <vector>
 #include "typedefs.h"
@@ -13,15 +14,15 @@
  * @class Client
  * @brief Klasa reprezentujaca klienta wypozyczalni.
  */
-class Client {
+class Client : public std::enable_shared_from_this<Client> {
 private:
     std::string firstName;
     std::string lastName;
     std::string personalID;
     AddressPtr address;
     std::vector<RentPtr> currentRents;
-    
-    ClientTypePtr clientType; 
+
+    ClientTypePtr clientType;
 
     /**
      * @brief Prywatny konstruktor domyslny.
@@ -60,7 +61,7 @@ public:
      * @return std::string Lancuch znakow z danymi klienta i jego adresem.
      */
     std::string getFullInfo() const;
-    
+
     /**
      * @brief Dodaje wypozyczenie do listy biezacych wypozyczen klienta.
      * @param rent Wskaznik na obiekt wypozyczenia.
