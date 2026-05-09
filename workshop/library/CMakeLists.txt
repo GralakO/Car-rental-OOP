@@ -34,6 +34,8 @@ set(SOURCE_FILES
 		src/managers/ClientManager.cpp
 		src/managers/VehicleManager.cpp
 		include/managers/VehicleManager.h
+		include/managers/RentManager.h
+		src/managers/RentManager.cpp
 )
 
 # Utwórz bibliotekę typu STATIC, SHARED albo MODULE ze wskazanych źródeł
@@ -63,6 +65,7 @@ test/VehicleTest.cpp
 test/RepositoryTest.cpp
 		test/ClientManagerTest.cpp
 		test/VehicleManagerTest.cpp
+		test/RentManagerTest.cpp
 
 )
 
