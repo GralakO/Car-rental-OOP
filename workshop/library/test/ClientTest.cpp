@@ -62,6 +62,8 @@ BOOST_AUTO_TEST_CASE(ParamTest) {
     BOOST_TEST(c->getLastName() == last);
     BOOST_TEST(c->getPersonalID() == pesel);
     BOOST_TEST(c->getAddress() == testaddress1);
+
+    BOOST_TEST(c->isArchive() == false);
 }
 
 /**
@@ -150,8 +152,10 @@ BOOST_AUTO_TEST_CASE(ClientTypeNegativeAndChangeTest) {
 
     client->setClientType(std::make_shared<Gold>());
     BOOST_TEST(client->applyDiscount(-100.0) == -5.0);
+
+
 }
 
-BOOST_TEST(c->isArchive() == false);
+
 
 BOOST_AUTO_TEST_SUITE_END()

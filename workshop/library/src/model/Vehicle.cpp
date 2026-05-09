@@ -1,7 +1,8 @@
 #include "model/Vehicle.h"
 #include <iostream>
 
-Vehicle::Vehicle(const std::string& plateNumber, int basePrice) {
+Vehicle::Vehicle(const std::string& plateNumber, int basePrice)
+    : archive(false){
     if (plateNumber.empty()) {
         this->plateNumber = "123456";
     } else {
@@ -25,3 +26,11 @@ const std::string& Vehicle::getPlateNumber() const { return plateNumber; }
 void Vehicle::setPlateNumber(const std::string& plateNumber) { if (!plateNumber.empty()) this->plateNumber = plateNumber; }
 int Vehicle::getBasePrice() const { return basePrice; }
 void Vehicle::setBasePrice(int basePrice) { if (basePrice >= 0) this->basePrice = basePrice; }
+
+bool Vehicle::isArchive() const {
+    return archive;
+}
+
+void Vehicle::setArchive(bool archive) {
+    this->archive = archive;
+}

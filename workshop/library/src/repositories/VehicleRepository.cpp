@@ -58,3 +58,14 @@ std::vector<VehiclePtr> VehicleRepository::findBy(VehiclePredicate predicate) co
 std::vector<VehiclePtr> VehicleRepository::findAll() const {
     return findBy(trueVehiclePredicate);
 }
+    VehiclePtr VehicleRepository::findByPlateNumber(const std::string& plateNumber) const {
+        std::vector<VehiclePtr> results = findBy([plateNumber](VehiclePtr v) {
+            return v->getPlateNumber() == plateNumber;
+        });
+
+        if (!results.empty()) {
+            return results[0];
+        }
+        return nullptr;
+    }
+

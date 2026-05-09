@@ -63,6 +63,9 @@ public:
      * @return std::vector<VehiclePtr> Wszystkie zewidencjonowane pojazdy.
      */
     std::vector<VehiclePtr> findAll() const;
+
+    //comment needed here
+    VehiclePtr findByPlateNumber(const std::string& plateNumber) const;
 };
 
 #endif

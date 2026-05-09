@@ -13,6 +13,7 @@ class Vehicle : public std::enable_shared_from_this<Vehicle> {
 private:
     std::string plateNumber;
     int basePrice;
+    bool archive;
 
 public:
     /**
@@ -65,7 +66,11 @@ public:
      * @param basePrice Nowa cena bazowa wypozyczenia.
      */
     void setBasePrice(int basePrice);
+    //comment needed here
+    bool isArchive() const;
 
+    //comment needed here
+    void setArchive(bool archive);
 };
 
 #endif

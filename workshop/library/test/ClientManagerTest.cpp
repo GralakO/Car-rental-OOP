@@ -45,7 +45,7 @@ BOOST_AUTO_TEST_CASE(UnregisterAndFindTest) {
 BOOST_AUTO_TEST_CASE(FindClientsLambdaTest) {
     manager.registerClient("A", "B", "111", testAddress);
     manager.registerClient("C", "D", "222", testAddress);
-    
+
     auto found = manager.findClients([](ClientPtr c){ return c->getFirstName() == "A"; });
     BOOST_TEST(found.size() == 1);
     BOOST_TEST(found[0]->getPersonalID() == "111");
