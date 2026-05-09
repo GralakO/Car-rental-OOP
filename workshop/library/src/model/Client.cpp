@@ -5,7 +5,7 @@
 #include <iostream>
 
 Client::Client(const std::string& firstName, const std::string& lastName, const std::string& personalID, AddressPtr address, ClientTypePtr clientType)
-    : firstName(firstName), lastName(lastName), personalID(personalID), address(address), clientType(clientType) {
+    : firstName(firstName), lastName(lastName), personalID(personalID), address(address), clientType(clientType), archive(false) {
 }
 
 Client::~Client() {}
@@ -38,3 +38,11 @@ void Client::setClientType(ClientTypePtr type) {
 
 int Client::getMaxVehicles() const { return clientType ? clientType->getMaxVehicles() : 1; }
 double Client::applyDiscount(double price) const { return clientType ? clientType->applyDiscount(price) : 0.0; }
+
+bool Client::isArchive() const {
+    return archive;
+}
+
+void Client::setArchive(bool archive) {
+    this->archive = archive;
+}

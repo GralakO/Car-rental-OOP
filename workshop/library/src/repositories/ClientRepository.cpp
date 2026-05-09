@@ -58,3 +58,14 @@ std::vector<ClientPtr> ClientRepository::findBy(ClientPredicate predicate) const
 std::vector<ClientPtr> ClientRepository::findAll() const {
     return findBy(trueClientPredicate);
 }
+
+ClientPtr ClientRepository::findByPersonalId(const std::string& personalId) const {
+    std::vector<ClientPtr> results = findBy([personalId](ClientPtr c) {
+        return c->getPersonalID() == personalId;
+    });
+
+    if (!results.empty()) {
+        return results[0];
+    }
+    return nullptr;
+}

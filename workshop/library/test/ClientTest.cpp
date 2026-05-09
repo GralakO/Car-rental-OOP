@@ -152,4 +152,6 @@ BOOST_AUTO_TEST_CASE(ClientTypeNegativeAndChangeTest) {
     BOOST_TEST(client->applyDiscount(-100.0) == -5.0);
 }
 
+BOOST_TEST(c->isArchive() == false);
+
 BOOST_AUTO_TEST_SUITE_END()

@@ -65,6 +65,9 @@ public:
      * @return std::vector<ClientPtr> Wektor wszystkich klientow.
      */
     std::vector<ClientPtr> findAll() const;
+
+    //el commento needeto here'o
+    ClientPtr findByPersonalId(const std::string& personalId) const;
 };
 
 #endif

@@ -19,6 +19,7 @@ private:
     AddressPtr address;
     std::vector<RentPtr> currentRents;
     ClientTypePtr clientType;
+    bool archive;
 
     /**
      * @brief Prywatny konstruktor domyslny.
@@ -113,6 +114,12 @@ public:
      * @note Kontrakt: Nazwisko zostanie zmienione tylko pod warunkiem, ze parametr nie jest pusty.
      */
     void setLastName(const std::string& lastName);
+
+    //need comment here
+    bool isArchive() const;
+
+    //need comment here
+    void setArchive(bool archive);
 };
 
 #endif

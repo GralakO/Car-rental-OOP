@@ -30,6 +30,8 @@ set(SOURCE_FILES
 				include/repositories/VehicleRepository.h
 				include/repositories/RentRepository.h
 				include/StorageContainer.h
+		include/managers/ClientManager.h
+		src/managers/ClientManager.cpp
 )
 
 # Utwórz bibliotekę typu STATIC, SHARED albo MODULE ze wskazanych źródeł
@@ -57,6 +59,7 @@ test/AddressTest.cpp
 test/RentTest.cpp
 test/VehicleTest.cpp
 test/RepositoryTest.cpp
+		test/ClientManagerTest.cpp
 )
 
 add_executable (LibraryTester ${SOURCE_TEST_FILES})
