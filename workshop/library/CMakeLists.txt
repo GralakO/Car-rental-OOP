@@ -25,17 +25,17 @@ set(SOURCE_FILES
 		    src/repositories/ClientRepository.cpp
 			src/repositories/VehicleRepository.cpp
 			src/repositories/RentRepository.cpp
-			src/StorageContainer.cpp
 			    include/repositories/ClientRepository.h
 				include/repositories/VehicleRepository.h
 				include/repositories/RentRepository.h
-				include/StorageContainer.h
 		include/managers/ClientManager.h
 		src/managers/ClientManager.cpp
 		src/managers/VehicleManager.cpp
 		include/managers/VehicleManager.h
 		include/managers/RentManager.h
 		src/managers/RentManager.cpp
+		include/LogicContainer.h
+		src/LogicContainer.cpp
 )
 
 # Utwórz bibliotekę typu STATIC, SHARED albo MODULE ze wskazanych źródeł

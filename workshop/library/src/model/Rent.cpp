@@ -37,6 +37,10 @@ int Rent::getRentDays() const {
 void Rent::endRent(pt::ptime end) {
     if (!this->endTime.is_not_a_date_time()) return;
 
+    if (end.is_not_a_date_time()) {
+        end = pt::second_clock::local_time();
+    }
+
     if (beginTime > end) {
         this->endTime = beginTime;
     } else {
