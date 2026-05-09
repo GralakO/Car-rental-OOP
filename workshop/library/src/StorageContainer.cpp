@@ -27,7 +27,7 @@ StorageContainer::StorageContainer() {
     vehicleRepository->add(v2);
 
     RentPtr r1 = std::make_shared<Rent>(1, c1, v1, boost::posix_time::second_clock::local_time());
-    c1->addRent(r1);
+    //c1->addRent(r1);
     rentRepository->add(r1);
 }
 

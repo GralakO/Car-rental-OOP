@@ -16,7 +16,7 @@ namespace pt = boost::posix_time;
 class Rent : public std::enable_shared_from_this<Rent> {
 private:
     int id;
-    std::weak_ptr<Client> client;
+    ClientPtr client;
     VehiclePtr vehicle;
     pt::ptime beginTime;
     pt::ptime endTime;

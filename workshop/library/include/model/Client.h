@@ -51,30 +51,6 @@ public:
     std::string getInfo() const;
 
     /**
-     * @brief Zwraca pelne informacje o kliencie, wlacznie ze spisem biezacych wypozyczen.
-     * @return std::string Lancuch znakow z danymi klienta, adresem i lista wypozyczen.
-     */
-    std::string getFullInfo() const;
-
-    /**
-     * @brief Dodaje wypozyczenie do listy biezacych wypozyczen klienta.
-     * @param rent Wspoldzielony wskaznik na obiekt wypozyczenia (RentPtr).
-     */
-    void addRent(RentPtr rent);
-
-    /**
-     * @brief Usuwa wypozyczenie z listy biezacych wypozyczen klienta.
-     * @param rent Wspoldzielony wskaznik na obiekt wypozyczenia do usuniecia.
-     */
-    void removeRent(RentPtr rent);
-
-    /**
-     * @brief Zwraca wektor biezacych wypozyczen klienta.
-     * @return const std::vector<RentPtr>& Referencja do wektora sprytnych wskaznikow na wypozyczenia.
-     */
-    const std::vector<RentPtr>& getCurrentRents() const;
-
-    /**
      * @brief Ustawia lub zmienia typ klienta (przynaleznosc do programu lojalnosciowego).
      * @param type Wspoldzielony wskaznik na nowy typ klienta (ClientTypePtr).
      */

@@ -13,7 +13,6 @@ class Vehicle : public std::enable_shared_from_this<Vehicle> {
 private:
     std::string plateNumber;
     int basePrice;
-    bool rented;
 
 public:
     /**
@@ -67,18 +66,6 @@ public:
      */
     void setBasePrice(int basePrice);
 
-    /**
-     * @brief Sprawdza, czy pojazd jest aktualnie wypozyczony.
-     * @return true Jesli pojazd jest zajety.
-     * @return false Jesli pojazd jest dostepny.
-     */
-    bool isRented() const;
-
-    /**
-     * @brief Zmienia status wypozyczenia pojazdu.
-     * @param rented Nowy status (true - wypozyczony, false - wolny).
-     */
-    void setRented(bool rented);
 };
 
 #endif

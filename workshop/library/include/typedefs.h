@@ -2,6 +2,7 @@
 #define TYPEDEFS_H
 
 #include <memory>
+#include <functional>
 
 class Address;
 class Client;
@@ -23,8 +24,10 @@ typedef std::shared_ptr<Moped> MopedPtr;
 typedef std::shared_ptr<Car> CarPtr;
 typedef std::shared_ptr<ClientType> ClientTypePtr;
 
-typedef bool (*ClientPredicate)(ClientPtr);
-typedef bool (*VehiclePredicate)(VehiclePtr);
-typedef bool (*RentPredicate)(RentPtr);
+
+typedef std::function<bool(ClientPtr)> ClientPredicate;
+typedef std::function<bool(VehiclePtr)> VehiclePredicate;
+typedef std::function<bool(RentPtr)> RentPredicate;
+
 
 #endif

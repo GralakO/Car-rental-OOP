@@ -1,37 +1,27 @@
-#include "../../include/model/Vehicle.h"
+#include "model/Vehicle.h"
+#include <iostream>
 
-Vehicle::Vehicle(const std::string& plateNumber, int basePrice) : rented(false) {
-    this->plateNumber = plateNumber.empty() ? "123456" : plateNumber;
-    this->basePrice = (basePrice < 0) ? 0 : basePrice;
+Vehicle::Vehicle(const std::string& plateNumber, int basePrice) {
+    if (plateNumber.empty()) {
+        this->plateNumber = "123456";
+    } else {
+        this->plateNumber = plateNumber;
+    }
+
+    if (basePrice < 0) {
+        this->basePrice = 0;
+    } else {
+        this->basePrice = basePrice;
+    }
 }
 
 Vehicle::~Vehicle() {}
 
 std::string Vehicle::getInfo() const {
-    return "Rejestracja Pojazdu: " + plateNumber + " ,Cena: " + std::to_string(basePrice) + 
-           (rented ? " ,Status: [ZAREZERWOWANY]" : " ,Status: [DOSTÄ˜PNY]");
+    return "Pojazd: " + plateNumber + ", Cena bazowa: " + std::to_string(basePrice);
 }
 
-const std::string& Vehicle::getPlateNumber() const {
-    return plateNumber;
-}
-
-void Vehicle::setPlateNumber(const std::string& plateNumber) {
-    if (!plateNumber.empty()) this->plateNumber = plateNumber;
-}
-
-int Vehicle::getBasePrice() const {
-    return basePrice;
-}
-
-void Vehicle::setBasePrice(int basePrice) {
-    if (basePrice >= 0) this->basePrice = basePrice;
-}
-
-bool Vehicle::isRented() const {
-    return rented;
-}
-
-void Vehicle::setRented(bool rented) {
-    this->rented = rented;
-}
+const std::string& Vehicle::getPlateNumber() const { return plateNumber; }
+void Vehicle::setPlateNumber(const std::string& plateNumber) { if (!plateNumber.empty()) this->plateNumber = plateNumber; }
+int Vehicle::getBasePrice() const { return basePrice; }
+void Vehicle::setBasePrice(int basePrice) { if (basePrice >= 0) this->basePrice = basePrice; }

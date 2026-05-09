@@ -17,9 +17,9 @@ int main() {
 
     // Dodajemy nowe wypożyczenie
     if (c2 != nullptr && v2 != nullptr) {
-        RentPtr r2 = std::make_shared<Rent>(2, c2, v2, boost::posix_time::second_clock::local_time());
+        RentPtr r2 = std::make_shared<Rent>(2, c2, v2,  boost::posix_time::second_clock::local_time());
 
-        c2->addRent(r2);
+        // c2->addRent(r2);
 
         container.getRentRepository()->add(r2);
     }
